@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="SteadyCam HD - kamera web dengan pilihan kualitas HD dan panduan horizon gyro.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>SteadyCam HD</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div><div class="eyebrow">MOBILE VIDEO CAMERA</div><h1>SteadyCam <span>HD</span></h1></div>
+      <div class="live-state" id="state">READY</div>
+    </header>
+
+    <section class="view">
+      <video id="preview" autoplay muted playsinline></video>
+      <div class="placeholder" id="placeholder">
+        <div class="lens">◎</div>
+        <b>Kamera belum aktif</b>
+        <small>Tekan tombol mulai kamera</small>
+        <button id="start" class="primary">Mulai Kamera</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="horizon" id="horizon"><i></i></div>
+      <div class="view-tag">LIVE</div>
+      <div class="rec-tag" id="recTag">● REC</div>
+    </section>
+
+    <section class="readouts">
+      <div><small>RESOLUSI</small><b id="actualRes">—</b></div>
+      <div><small>FRAME RATE</small><b id="actualFps">—</b></div>
+      <div><small>HORIZON</small><b id="roll">—</b></div>
+    </section>
+
+    <section class="panel">
+      <div class="heading"><b>VIDEO SETTINGS</b><span>CAMERA</span></div>
+      <label class="field">Kualitas
+        <select id="quality">
+          <option value="720">HD · 720p</option>
+          <option value="1080" selected>Full HD · 1080p</option>
+        </select>
+      </label>
+      <label class="field">Target FPS
+        <select id="fps">
+          <option value="30" selected>30 FPS</option>
+          <option value="60">60 FPS</option>
+        </select>
+      </label>
+      <label class="field">Kamera
+        <select id="facing">
+          <option value="environment" selected>Belakang</option>
+          <option value="user">Depan</option>
+        </select>
+      </label>
+      <div class="toggles">
+        <label class="toggle-row"><span><b>Grid guide</b><small>Garis bantu komposisi</small></span><input id="gridToggle" type="checkbox" checked></label>
+        <label class="toggle-row"><span><b>Gyro horizon</b><small>Indikator kemiringan HP</small></span><input id="gyroToggle" type="checkbox" checked></label>
+      </div>
+      <div class="stabilizer-note" id="stabNote">
+        <b>Stabilizer: belum terverifikasi</b>
+        <small>Browser tidak memberi kontrol EIS yang seragam. Gyro di sini hanya panduan horizon, bukan koreksi video.</small>
+      </div>
+      <div class="buttons">
+        <button id="switch" class="secondary" disabled>Ganti Kamera</button>
+        <button id="record" class="record" disabled>● Rekam</button>
+      </div>
+      <p class="message" id="message">Izinkan akses kamera saat diminta. Untuk hasil terbaik, gunakan HTTPS.</p>
+    </section>
+
+    <footer>STEADYCAM HD <span>•</span> WEB APP</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

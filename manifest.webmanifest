@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "SteadyCam HD Stabilizer",
+  "short_name": "SteadyCam HD",
+  "description": "Kamera web HD dengan panduan gyro horizon.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080d13",
+  "theme_color": "#080d13",
+  "icons": [
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
